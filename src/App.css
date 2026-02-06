@@ -1,0 +1,9 @@
+/* minimal app styles; main theme handled in index.css */
+
+/* App-specific styles (avoid Tailwind @layer here to prevent ordering issues) */
+
+.card-fallback {
+  background: rgba(255,255,255,0.02);
+  padding: 1rem;
+  border-radius: 0.75rem;
+}

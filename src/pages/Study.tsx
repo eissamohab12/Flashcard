@@ -1,13 +1,27 @@
 import React, { useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { Deck, Card } from '../types'
+import type { Deck, Card, StudySession } from '../types'
 import Flashcard from '../components/Flashcard'
 import WrongCardsReview from '../components/WrongCardsReview'
 
 type SessionState = 'selecting' | 'studying' | 'review' | 'done'
 
+function migrateDecks(rawDecks: any[]): Deck[] {
+  return rawDecks.map((d: any) => ({
+    ...d,
+    languagePair: d.languagePair || { from: 'Arabic', to: 'English' },
+    cards: (d.cards || []).map((c: any) => ({
+      id: c.id,
+      front: c.front || c.arabic || '',
+      back: c.back || c.english || '',
+    })),
+  }))
+}
+
 export default function Study() {
-  const [decks] = useLocalStorage<Deck[]>('decks', [])
+  const [rawDecks] = useLocalStorage<any[]>('decks', [])
+  const [studySessions, setStudySessions] = useLocalStorage<StudySession[]>('studySessions', [])
+  const decks = migrateDecks(rawDecks)
   const [sessionState, setSessionState] = useState<SessionState>('selecting')
   const [selectedDeck, setSelectedDeck] = useState<Deck | null>(null)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
@@ -15,6 +29,7 @@ export default function Study() {
   const [correct, setCorrect] = useState(0)
   const [wrong, setWrong] = useState(0)
   const [isReview, setIsReview] = useState(false)
+  const [startTime] = useState(Date.now())
 
   function startStudy(deck: Deck) {
     setSelectedDeck(deck)
@@ -65,6 +80,25 @@ export default function Study() {
   }
 
   function finishSession() {
+    // Save the study session
+    if (selectedDeck && (correct > 0 || wrong > 0)) {
+      const accuracy = Math.round((correct / (correct + wrong)) * 100)
+      const duration = Math.floor((Date.now() - startTime) / 1000)
+      
+      const session: StudySession = {
+        id: `session-${Date.now()}`,
+        deckId: selectedDeck.id,
+        deckName: selectedDeck.name,
+        date: new Date().toLocaleDateString(),
+        correct,
+        wrong,
+        accuracy,
+        duration,
+      }
+      
+      setStudySessions([...studySessions, session])
+    }
+    
     setSessionState('selecting')
     setSelectedDeck(null)
   }

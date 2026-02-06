@@ -4,10 +4,23 @@ import { useLocalStorage } from '../hooks/useLocalStorage'
 import type { Deck, Card } from '../types'
 import AddCardModal from '../components/AddCardModal'
 
+function migrateDecks(rawDecks: any[]): Deck[] {
+  return rawDecks.map((d: any) => ({
+    ...d,
+    languagePair: d.languagePair || { from: 'Arabic', to: 'English' },
+    cards: (d.cards || []).map((c: any) => ({
+      id: c.id,
+      front: c.front || c.arabic || '',
+      back: c.back || c.english || '',
+    })),
+  }))
+}
+
 export default function DeckDetail() {
   const { deckId } = useParams<{ deckId: string }>()
   const navigate = useNavigate()
-  const [decks, setDecks] = useLocalStorage<Deck[]>('decks', [])
+  const [rawDecks, setRawDecks] = useLocalStorage<any[]>('decks', [])
+  const decks = migrateDecks(rawDecks)
   const [showAddCard, setShowAddCard] = useState(false)
 
   const deck = decks.find((d) => d.id === deckId)
@@ -24,17 +37,17 @@ export default function DeckDetail() {
   }
 
   function addCard(card: Card) {
-    const updatedDecks = decks.map((d) =>
+    const updatedDecks = rawDecks.map((d) =>
       d.id === deckId ? { ...d, cards: [...d.cards, card] } : d
     )
-    setDecks(updatedDecks)
+    setRawDecks(updatedDecks)
   }
 
   function deleteCard(cardId: string) {
-    const updatedDecks = decks.map((d) =>
-      d.id === deckId ? { ...d, cards: d.cards.filter((c) => c.id !== cardId) } : d
+    const updatedDecks = rawDecks.map((d: any) =>
+      d.id === deckId ? { ...d, cards: d.cards.filter((c: Card) => c.id !== cardId) } : d
     )
-    setDecks(updatedDecks)
+    setRawDecks(updatedDecks)
   }
 
   return (

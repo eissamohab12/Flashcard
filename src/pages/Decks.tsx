@@ -5,9 +5,22 @@ import type { Deck, LanguagePair } from '../types'
 import DeckCard from '../components/DeckCard'
 import CreateDeckModal from '../components/CreateDeckModal'
 
+function migrateDecks(rawDecks: any[]): Deck[] {
+  return rawDecks.map((d: any) => ({
+    ...d,
+    languagePair: d.languagePair || { from: 'Arabic', to: 'English' },
+    cards: (d.cards || []).map((c: any) => ({
+      id: c.id,
+      front: c.front || c.arabic || '',
+      back: c.back || c.english || '',
+    })),
+  }))
+}
+
 export default function Decks() {
   const navigate = useNavigate()
-  const [decks, setDecks] = useLocalStorage<Deck[]>('decks', [])
+  const [rawDecks, setRawDecks] = useLocalStorage<any[]>('decks', [])
+  const decks = migrateDecks(rawDecks)
   const [open, setOpen] = useState(false)
 
   function createDeck(name: string, languagePair: LanguagePair) {
@@ -18,7 +31,7 @@ export default function Decks() {
       createdAt: new Date().toISOString(),
       languagePair,
     }
-    setDecks([newDeck, ...decks])
+    setRawDecks([newDeck, ...rawDecks])
   }
 
   return (

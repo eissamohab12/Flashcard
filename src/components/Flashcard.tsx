@@ -19,26 +19,20 @@ export default function Flashcard({ card, onRight, onWrong }: Props) {
         initial={{ rotateY: 0 }}
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ duration: 0.6 }}
-        style={{ perspective: 1000 }}
+        style={{ perspective: 1000, transformStyle: 'preserve-3d' }}
       >
-        <motion.div
+        <div
           className="w-full h-full absolute flex items-center justify-center card text-3xl font-bold text-center px-6"
-          initial={{ rotateY: 0 }}
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ duration: 0.6 }}
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
           }}
         >
           <span className="neon-text">{card.front}</span>
-        </motion.div>
+        </div>
 
-        <motion.div
+        <div
           className="absolute w-full h-full flex items-center justify-center card text-3xl font-bold text-center px-6"
-          initial={{ rotateY: 180 }}
-          animate={{ rotateY: flipped ? 0 : 180 }}
-          transition={{ duration: 0.6 }}
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -46,7 +40,7 @@ export default function Flashcard({ card, onRight, onWrong }: Props) {
           }}
         >
           <span className="text-slate-200">{card.back}</span>
-        </motion.div>
+        </div>
       </motion.div>
 
       {flipped && (

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { Deck } from '../types'
+import type { Deck, LanguagePair } from '../types'
 import DeckCard from '../components/DeckCard'
 import CreateDeckModal from '../components/CreateDeckModal'
 
@@ -10,12 +10,13 @@ export default function Decks() {
   const [decks, setDecks] = useLocalStorage<Deck[]>('decks', [])
   const [open, setOpen] = useState(false)
 
-  function createDeck(name: string) {
+  function createDeck(name: string, languagePair: LanguagePair) {
     const newDeck: Deck = {
       id: `${Date.now()}`,
       name,
       cards: [],
       createdAt: new Date().toISOString(),
+      languagePair,
     }
     setDecks([newDeck, ...decks])
   }

@@ -45,7 +45,7 @@ export default function DeckDetail() {
             ← Back
           </button>
           <h2 className="text-2xl font-bold neon-text">{deck.name}</h2>
-          <p className="text-slate-400">{deck.cards.length} cards</p>
+          <p className="text-slate-400">{deck.cards.length} cards • {deck.languagePair.from} → {deck.languagePair.to}</p>
         </div>
         <button
           onClick={() => setShowAddCard(true)}
@@ -62,8 +62,8 @@ export default function DeckDetail() {
           {deck.cards.map((card) => (
             <div key={card.id} className="card flex items-center justify-between">
               <div>
-                <div className="font-semibold neon-text">{card.arabic}</div>
-                <div className="text-sm text-slate-400">{card.english}</div>
+                <div className="font-semibold neon-text">{card.front}</div>
+                <div className="text-sm text-slate-400">{card.back}</div>
               </div>
               <button
                 onClick={() => deleteCard(card.id)}

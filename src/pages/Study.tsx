@@ -110,7 +110,8 @@ export default function Study() {
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-8">
         <div className="text-center">
           <h2 className="text-2xl font-bold neon-text">{selectedDeck.name}</h2>
-          <p className="text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">{selectedDeck.languagePair.from} → {selectedDeck.languagePair.to}</p>
+          <p className="text-slate-400 mt-2">
             {currentCardIndex + 1} / {cardsToShow.length}
             {isReview && ' (Review)'}
           </p>

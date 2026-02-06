@@ -10,21 +10,21 @@ type Props = {
 
 export default function AddCardModal({ deck, onAddCard, onClose, open = true }: Props) {
   if (!open) return null
-  const [arabic, setArabic] = useState('')
-  const [english, setEnglish] = useState('')
+  const [front, setFront] = useState('')
+  const [back, setBack] = useState('')
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!arabic.trim() || !english.trim()) return
+    if (!front.trim() || !back.trim()) return
 
     const newCard: Card = {
       id: `${Date.now()}`,
-      arabic: arabic.trim(),
-      english: english.trim(),
+      front: front.trim(),
+      back: back.trim(),
     }
     onAddCard(newCard)
-    setArabic('')
-    setEnglish('')
+    setFront('')
+    setBack('')
     onClose()
   }
 
@@ -36,17 +36,17 @@ export default function AddCardModal({ deck, onAddCard, onClose, open = true }: 
         
         <input
           className="mt-4 w-full p-2 rounded bg-transparent border border-white/10"
-          placeholder="Arabic word"
-          value={arabic}
-          onChange={(e) => setArabic(e.target.value)}
+          placeholder={deck.languagePair.from}
+          value={front}
+          onChange={(e) => setFront(e.target.value)}
           autoFocus
         />
         
         <input
           className="mt-2 w-full p-2 rounded bg-transparent border border-white/10"
-          placeholder="English translation"
-          value={english}
-          onChange={(e) => setEnglish(e.target.value)}
+          placeholder={deck.languagePair.to}
+          value={back}
+          onChange={(e) => setBack(e.target.value)}
         />
 
         <div className="mt-4 flex justify-end gap-2">

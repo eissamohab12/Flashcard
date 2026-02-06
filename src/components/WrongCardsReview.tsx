@@ -17,8 +17,8 @@ export default function WrongCardsReview({ cards, onRedo, onQuit }: Props) {
         {cards.map((c) => (
           <div key={c.id} className="p-3 rounded border border-white/10 flex items-center justify-between">
             <div>
-              <div className="font-semibold text-neon">{c.arabic}</div>
-              <div className="text-sm text-slate-400">{c.english}</div>
+              <div className="font-semibold text-neon">{c.front}</div>
+              <div className="text-sm text-slate-400">{c.back}</div>
             </div>
           </div>
         ))}

@@ -1,7 +1,12 @@
 export type Card = {
   id: string
-  arabic: string
-  english: string
+  front: string
+  back: string
+}
+
+export type LanguagePair = {
+  from: string
+  to: string
 }
 
 export type Deck = {
@@ -9,4 +14,5 @@ export type Deck = {
   name: string
   cards: Card[]
   createdAt: string
+  languagePair: LanguagePair
 }

@@ -12,9 +12,9 @@ export default function Flashcard({ card, onRight, onWrong }: Props) {
   const [flipped, setFlipped] = useState(false)
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6">
+    <div className="flex flex-col items-center justify-center gap-6 w-full">
       <motion.div
-        className="w-96 h-64 cursor-pointer"
+        className="w-96 h-64 cursor-pointer relative"
         onClick={() => setFlipped(!flipped)}
         initial={{ rotateY: 0 }}
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -22,7 +22,7 @@ export default function Flashcard({ card, onRight, onWrong }: Props) {
         style={{ perspective: 1000 }}
       >
         <motion.div
-          className="w-full h-full flex items-center justify-center card text-3xl font-bold text-center px-6"
+          className="w-full h-full absolute flex items-center justify-center card text-3xl font-bold text-center px-6"
           initial={{ rotateY: 0 }}
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: 0.6 }}
@@ -31,20 +31,21 @@ export default function Flashcard({ card, onRight, onWrong }: Props) {
             WebkitBackfaceVisibility: 'hidden',
           }}
         >
-          <span className="neon-text">{card.arabic}</span>
+          <span className="neon-text">{card.front}</span>
         </motion.div>
 
         <motion.div
           className="absolute w-full h-full flex items-center justify-center card text-3xl font-bold text-center px-6"
           initial={{ rotateY: 180 }}
-          animate={{ rotateY: flipped ? 360 : 180 }}
+          animate={{ rotateY: flipped ? 0 : 180 }}
           transition={{ duration: 0.6 }}
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
           }}
         >
-          <span className="text-slate-200">{card.english}</span>
+          <span className="text-slate-200">{card.back}</span>
         </motion.div>
       </motion.div>
 

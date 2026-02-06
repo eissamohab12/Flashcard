@@ -1,21 +1,28 @@
 import React, { useState } from 'react'
+import type { LanguagePair } from '../types'
+
+const LANGUAGES = ['Arabic', 'English', 'Hindi', 'Spanish', 'French', 'German', 'Chinese', 'Japanese', 'Korean']
 
 type Props = {
   open: boolean
   onClose: () => void
-  onCreate: (name: string) => void
+  onCreate: (name: string, pair: LanguagePair) => void
 }
 
 export default function CreateDeckModal({ open, onClose, onCreate }: Props) {
   const [name, setName] = useState('')
+  const [fromLang, setFromLang] = useState('Arabic')
+  const [toLang, setToLang] = useState('English')
 
   if (!open) return null
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!name.trim()) return
-    onCreate(name.trim())
+    onCreate(name.trim(), { from: fromLang, to: toLang })
     setName('')
+    setFromLang('Arabic')
+    setToLang('English')
     onClose()
   }
 
@@ -31,6 +38,33 @@ export default function CreateDeckModal({ open, onClose, onCreate }: Props) {
           onChange={(e) => setName(e.target.value)}
           autoFocus
         />
+        
+        <div className="mt-4 flex gap-2">
+          <select
+            value={fromLang}
+            onChange={(e) => setFromLang(e.target.value)}
+            className="flex-1 p-2 rounded bg-transparent border border-white/10 text-slate-200"
+          >
+            {LANGUAGES.map((lang) => (
+              <option key={lang} value={lang} className="bg-slate-900">
+                {lang}
+              </option>
+            ))}
+          </select>
+          <div className="flex items-center text-slate-400">→</div>
+          <select
+            value={toLang}
+            onChange={(e) => setToLang(e.target.value)}
+            className="flex-1 p-2 rounded bg-transparent border border-white/10 text-slate-200"
+          >
+            {LANGUAGES.map((lang) => (
+              <option key={lang} value={lang} className="bg-slate-900">
+                {lang}
+              </option>
+            ))}
+          </select>
+        </div>
+        
         <div className="mt-4 flex justify-end gap-2">
           <button type="button" onClick={onClose} className="px-3 py-1 rounded bg-white/5">
             Cancel

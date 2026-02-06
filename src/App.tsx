@@ -2,6 +2,7 @@ import React from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import Decks from './pages/Decks'
+import DeckDetail from './pages/DeckDetail'
 import Study from './pages/Study'
 import Quiz from './pages/Quiz'
 import Stats from './pages/Stats'
@@ -30,6 +31,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/decks" element={<Decks />} />
+          <Route path="/decks/:deckId" element={<DeckDetail />} />
           <Route path="/study" element={<Study />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/stats" element={<Stats />} />

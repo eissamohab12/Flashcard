@@ -8,6 +8,21 @@
   --glass: rgba(255,255,255,0.04);
   --neon: #00ffd1;
   --neon-2: #7a00ff;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --card-bg: rgba(30, 41, 59, 0.4);
+}
+
+/* Light Mode */
+html.light-mode {
+  --bg-1: #f5f5f5;
+  --bg-2: rgba(255, 255, 255, 0.95);
+  --glass: rgba(0,0,0,0.04);
+  --neon: #0084d4;
+  --neon-2: #7c3aed;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --card-bg: rgba(255, 255, 255, 0.6);
 }
 
 html, body, #root {
@@ -15,9 +30,20 @@ html, body, #root {
 }
 
 body {
-  @apply bg-gradient-to-b from-[#030416] to-[#071026] text-slate-200;
   background-color: var(--bg-1);
+  color: var(--text-primary);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Background */
+html:not(.light-mode) body {
+  @apply bg-gradient-to-b from-[#030416] to-[#071026];
+}
+
+/* Light Mode Background */
+html.light-mode body {
+  @apply bg-gradient-to-b from-[#f0f4f8] to-[#f5f5f5];
 }
 
 .glass {
@@ -25,19 +51,44 @@ body {
   border: 1px solid rgba(255,255,255,0.06);
   box-shadow: 0 6px 30px rgba(0,0,0,0.6);
   backdrop-filter: blur(8px) saturate(140%);
+  transition: all 0.3s ease;
+}
+
+html.light-mode .glass {
+  background: linear-gradient(135deg, rgba(0,0,0,0.03), rgba(0,0,0,0.01));
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.1);
 }
 
 .neon-text {
   color: var(--neon);
   text-shadow: 0 0 8px rgba(0,255,209,0.16), 0 0 20px rgba(122,0,255,0.06);
+  transition: all 0.3s ease;
+}
+
+html.light-mode .neon-text {
+  text-shadow: 0 0 8px rgba(0,132,212,0.16), 0 0 20px rgba(124,58,237,0.06);
 }
 
 .topbar {
   background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));
+  transition: all 0.3s ease;
+}
+
+html.light-mode .topbar {
+  background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(0,0,0,0.05));
 }
 
 @layer utilities {
   .card {
     @apply glass p-4 rounded-xl;
+  }
+  
+  .text-primary {
+    color: var(--text-primary);
+  }
+  
+  .text-secondary {
+    color: var(--text-secondary);
   }
 }

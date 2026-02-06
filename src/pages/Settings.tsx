@@ -1,20 +1,41 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import type { Deck, StudySession, QuizResult } from '../types'
 
 type Theme = 'dark' | 'light'
+type AccentColor = 'cyan' | 'blue' | 'purple' | 'pink'
 
 export default function Settings() {
   const [theme, setTheme] = useLocalStorage<Theme>('theme', 'dark')
+  const [accentColor, setAccentColor] = useLocalStorage<AccentColor>('accentColor', 'cyan')
   const [decks, setDecks] = useLocalStorage<any[]>('decks', [])
   const [studySessions, setStudySessions] = useLocalStorage<StudySession[]>('studySessions', [])
   const [quizResults, setQuizResults] = useLocalStorage<QuizResult[]>('quizResults', [])
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [exportMessage, setExportMessage] = useState('')
 
+  // Apply theme on mount
+  useEffect(() => {
+    const htmlElement = document.documentElement
+    if (theme === 'light') {
+      htmlElement.classList.add('light-mode')
+    } else {
+      htmlElement.classList.remove('light-mode')
+    }
+  }, [])
+
   const handleThemeChange = (newTheme: Theme) => {
     setTheme(newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
+    const htmlElement = document.documentElement
+    if (newTheme === 'light') {
+      htmlElement.classList.add('light-mode')
+    } else {
+      htmlElement.classList.remove('light-mode')
+    }
+  }
+
+  const handleAccentColorChange = (color: AccentColor) => {
+    setAccentColor(color)
   }
 
   const handleExportData = () => {
@@ -98,8 +119,8 @@ export default function Settings() {
 
       {/* Theme Settings */}
       <div className="card p-6 mb-8">
-        <h2 className="text-xl font-bold text-white mb-4">Theme</h2>
-        <div className="flex gap-4">
+        <h2 className="text-xl font-bold text-primary mb-4">Theme</h2>
+        <div className="flex gap-4 mb-6">
           <button
             onClick={() => handleThemeChange('dark')}
             className={`flex-1 px-4 py-3 rounded border transition ${
@@ -119,6 +140,50 @@ export default function Settings() {
             }`}
           >
             Light Mode ☀️
+          </button>
+        </div>
+
+        <p className="text-secondary text-sm mb-3">Accent Color</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <button
+            onClick={() => handleAccentColorChange('cyan')}
+            className={`px-4 py-2 rounded border transition ${
+              accentColor === 'cyan'
+                ? 'bg-cyan-600/20 border-cyan-500/50 text-cyan-300'
+                : 'bg-slate-900/50 border-slate-600/50 text-slate-300 hover:border-cyan-500'
+            }`}
+          >
+            Cyan 🔵
+          </button>
+          <button
+            onClick={() => handleAccentColorChange('blue')}
+            className={`px-4 py-2 rounded border transition ${
+              accentColor === 'blue'
+                ? 'bg-blue-600/20 border-blue-500/50 text-blue-300'
+                : 'bg-slate-900/50 border-slate-600/50 text-slate-300 hover:border-blue-500'
+            }`}
+          >
+            Blue 🔷
+          </button>
+          <button
+            onClick={() => handleAccentColorChange('purple')}
+            className={`px-4 py-2 rounded border transition ${
+              accentColor === 'purple'
+                ? 'bg-purple-600/20 border-purple-500/50 text-purple-300'
+                : 'bg-slate-900/50 border-slate-600/50 text-slate-300 hover:border-purple-500'
+            }`}
+          >
+            Purple 💜
+          </button>
+          <button
+            onClick={() => handleAccentColorChange('pink')}
+            className={`px-4 py-2 rounded border transition ${
+              accentColor === 'pink'
+                ? 'bg-pink-600/20 border-pink-500/50 text-pink-300'
+                : 'bg-slate-900/50 border-slate-600/50 text-slate-300 hover:border-pink-500'
+            }`}
+          >
+            Pink 💗
           </button>
         </div>
       </div>
